@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monster Cards – Pack Opening</title>
+<style>
+:root{color-scheme:dark;--bg:#10101c;--panel:#1b1b2b;--border:#34344b;--text:#f7f5ff;--muted:#aaa8bf;--purple:#7845dc}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#252044,#10101c 55%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+main{max-width:950px;margin:auto;padding:22px 16px 50px}
+.hero{background:linear-gradient(135deg,#17132e,#352064 60%,#8a397e);border-radius:20px;padding:24px;color:white;box-shadow:0 12px 35px #0005}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kicker{font-size:12px;letter-spacing:3px;font-weight:bold;opacity:.7}
+h1{font-size:clamp(28px,6vw,46px);margin:7px 0}
+.hero p{margin:0;opacity:.8}
+.hero-emoji{font-size:70px}
+.stats{display:flex;gap:40px;margin-top:24px}
+.stat small{display:block;opacity:.7;font-size:12px}
+.stat strong{font-size:25px}
+h2{font-size:21px;margin:26px 0 12px}
+.shop,.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.pack{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:13px;text-align:center}
+.packart{height:125px;border-radius:12px;display:grid;place-items:center;font-size:65px;background:linear-gradient(145deg,#272044,#66429a);margin-bottom:10px}
+.pack:nth-child(2) .packart{background:linear-gradient(145deg,#064c57,#21a9a0)}
+.pack:nth-child(3) .packart{background:linear-gradient(145deg,#54206e,#e0a331)}
+.pack h3{margin:5px 0;font-size:16px}
+.muted{color:var(--muted)}
+button{cursor:pointer;border:0;font:inherit}
+.primary{background:var(--purple);color:white;border-radius:11px;padding:11px 15px;font-weight:bold}
+.primary:hover{filter:brightness(1.15)}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.pack button{width:100%;margin-top:10px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:20px}
+.hidden{display:none!important}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border-radius:15px;padding:12px;color:white;border:2px solid #ffffff50;overflow:hidden;animation:reveal .4s ease both;box-shadow:0 5px 18px #0003}
+.common{background:linear-gradient(145deg,#49535d,#85929c)}
+.rare{background:linear-gradient(145deg,#145d9b,#36a9c8)}
+.epic{background:linear-gradient(145deg,#50218b,#b05ce4)}
+.legendary{background:linear-gradient(145deg,#9a5010,#e9ac39)}
+.mythic{background:linear-gradient(145deg,#8b174d,#f05c9c,#5924a4)}
+.card-top{display:flex;justify-content:space-between;font-size:11px;font-weight:bold}
+.art{height:115px;display:grid;place-items:center;font-size:76px;background:#0002;border-radius:11px;margin:9px 0}
+.card h3{text-align:center;margin:5px 0}
+.card p{text-align:center;font-size:12px;margin:5px 0}
+.card .type{text-align:center;font-size:10px;letter-spacing:1px;margin-top:10px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.tab{padding:9px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--border);color:var(--text);font-weight:bold}
+.tab.active{background:var(--purple);border-color:var(--purple)}
+.empty{grid-column:1/-1;text-align:center;padding:35px 10px;color:var(--muted);background:var(--panel);border-radius:14px}
+.daily{display:flex;align-items:center;justify-content:space-between;gap:15px}
+#message{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+@keyframes reveal{from{transform:translateY(18px) scale(.88);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@media(max-width:600px){main{padding:14px 11px 35px}.shop{gap:7px}.pack{padding:8px}.packart{height:90px;font-size:48px}.pack h3{font-size:13px}.pack .muted{font-size:11px}.pack button{font-size:12px;padding:9px 4px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-emoji{font-size:52px}.stats{gap:25px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <div class="hero-top"><div><div class="kicker">THE MONSTER UNIVERSE</div><h1>MONSTER CARDS</h1><p>Sammle sie. Entdecke sie. Werde Champion.</p></div><div class="hero-emoji">👾</div></div>
+ <div class="stats"><div class="stat"><small>DEINE MÜNZEN</small><strong>🪙 <span id="coins">1000</span></strong></div><div class="stat"><small>SAMMLUNG</small><strong>🎴 <span id="count">0</span></strong></div></div>
+</header>
+<section><h2>🎁 Booster-Shop</h2><div class="shop">
+ <article class="pack"><div class="packart">🔥</div><h3>Feuer Pack</h3><div class="muted">3 Karten</div><strong>🪙 100</strong><button class="primary" data-pack="fire">Öffnen</button></article>
+ <article class="pack"><div class="packart">🌊</div><h3>Wasser Pack</h3><div class="muted">3 Karten</div><strong>🪙 150</strong><button class="primary" data-pack="water">Öffnen</button></article>
+ <article class="pack"><div class="packart">🌌</div><h3>Legend Pack</h3><div class="muted">5 Karten</div><strong>🪙 300</strong><button class="primary" data-pack="legend">Öffnen</button></article>
+</div></section>
+<section id="opening" class="panel hidden"><h2 id="open-title">✨ PACK GEÖFFNET!</h2><p class="muted">Deine neuen Monster:</p><div id="newcards" class="cards"></div><button id="collect" class="primary" style="width:100%;margin-top:15px">Alle Karten einsammeln!</button></section>
+<section><h2>📚 Meine Sammlung <span class="muted" id="total-label" style="font-size:13px;font-weight:normal"></span></h2>
+<div class="tabs"><button class="tab active" data-filter="all">Alle</button><button class="tab" data-filter="common">Common</button><button class="tab" data-filter="rare">Rare</button><button class="tab" data-filter="epic">Epic</button><button class="tab" data-filter="legendary">Legendary</button><button class="tab" data-filter="mythic">Mythic</button></div>
+<div id="collection" class="cards"><div class="empty">Noch keine Karten! Öffne dein erstes Pack. 🎴</div></div>
+</section>
+<section class="panel daily"><div><strong>🎁 Tagesgeschenk</strong><div class="muted" style="font-size:13px;margin-top:4px">Hol dir kostenlose Münzen!</div></div><button id="daily" class="primary">+ 200 🪙</button></section>
+<div id="message" aria-live="polite">Viel Glück beim Sammeln!</div>
+</main>
+<script>
+const monsters=[
+{name:'Flammy',emoji:'🔥',type:'fire',rarity:'common',power:35,desc:'Kleiner Feuerdrache'},
+{name:'Aquabite',emoji:'🦈',type:'water',rarity:'common',power:40,desc:'Der Jäger der Meere'},
+{name:'Leafling',emoji:'🌿',type:'nature',rarity:'common',power:28,desc:'Wächter des Waldes'},
+{name:'Rockhorn',emoji:'🦏',type:'earth',rarity:'common',power:50,desc:'Unzerstörbarer Kämpfer'},
+{name:'Frosty',emoji:'🐧',type:'water',rarity:'rare',power:75,desc:'Meister des Eises'},
+{name:'Voltara',emoji:'⚡',type:'electric',rarity:'rare',power:82,desc:'Blitzschneller Kämpfer'},
+{name:'Shadow',emoji:'👻',type:'dark',rarity:'rare',power:78,desc:'Das Monster der Nacht'},
+{name:'Magmox',emoji:'🌋',type:'fire',rarity:'epic',power:130,desc:'König der Lava'},
+{name:'Stormwing',emoji:'🐉',type:'electric',rarity:'epic',power:145,desc:'Drache der Stürme'},
+{name:'Crystalix',emoji:'💎',type:'ice',rarity:'epic',power:138,desc:'Kristallmonster'},
+{name:'Inferno King',emoji:'😈',type:'fire',rarity:'legendary',power:230,desc:'Herrscher des Feuers'},
+{name:'Ocean Titan',emoji:'🐲',type:'water',rarity:'legendary',power:250,desc:'Titan der Ozeane'},
+{name:'Void Reaper',emoji:'☠️',type:'dark',rarity:'mythic',power:500,desc:'Die Macht der Dunkelheit'},
+{name:'Celestia',emoji:'🦄',type:'light',rarity:'mythic',power:550,desc:'Das ultimative Lichtmonster'},
+{name:'Dragon God',emoji:'🐉',type:'fire',rarity:'mythic',power:600,desc:'Der Gott aller Drachen'}
+];
+const rarityNames={common:'COMMON',rare:'RARE',epic:'EPIC',legendary:'LEGENDARY',mythic:'MYTHIC'};
+const prices={fire:100,water:150,legend:300};
+let coins=1000,collection=[],pending=[],filter='all',daily=false;
+function rarityRoll(pack){const r=Math.random();if(pack==='legend'){if(r<.04)return'mythic';if(r<.24)return'legendary';if(r<.55)return'epic';if(r<.85)return'rare';return'common'}if(r<.01)return'mythic';if(r<.07)return'legendary';if(r<.24)return'epic';if(r<.58)return'rare';return'common'}
+function draw(pack){const rarity=rarityRoll(pack);let pool=monsters.filter(m=>m.rarity===rarity);if(pack==='fire'&&Math.random()<.7)pool=pool.filter(m=>m.type==='fire');if(pack==='water'&&Math.random()<.7)pool=pool.filter(m=>m.type==='water');if(!pool.length)pool=monsters.filter(m=>m.rarity===rarity);return{...pool[Math.floor(Math.random()*pool.length)],id:Math.random().toString(36).slice(2,10)}}
+function card(m){return `<article class="card ${m.rarity}"><div class="card-top"><span>${rarityNames[m.rarity]}</span><span>✦ ${m.power}</span></div><div class="art">${m.emoji}</div><h3>${m.name}</h3><p>${m.desc}</p><div class="type">${m.type.toUpperCase()} TYPE</div></article>`}
+function render(){document.getElementById('coins').textContent=coins;document.getElementById('count').textContent=collection.length;document.getElementById('total-label').textContent=new Set(collection.map(m=>m.name)).size+' verschiedene Monster';const arr=collection.filter(m=>filter==='all'||m.rarity===filter);document.getElementById('collection').innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">Hier sind noch keine Karten. 🎴</div>';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));document.querySelectorAll('[data-pack]').forEach(b=>b.disabled=coins<prices[b.dataset.pack])}
+document.querySelectorAll('[data-pack]').forEach(btn=>btn.addEventListener('click',()=>{const pack=btn.dataset.pack,price=prices[pack];if(coins<price)return;coins-=price;pending=Array.from({length:pack==='legend'?5:3},()=>draw(pack));document.getElementById('opening').classList.remove('hidden');document.getElementById('newcards').innerHTML=pending.map(card).join('');document.getElementById('message').textContent='Dein Glück entscheidet! Welche Seltenheit hast du gezogen?';render()}));
+document.getElementById('collect').addEventListener('click',()=>{if(!pending.length)return;collection.push(...pending);pending=[];document.getElementById('opening').classList.add('hidden');document.getElementById('message').textContent='🎉 Karten erfolgreich eingesammelt!';render()});
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render()}));
+document.getElementById('daily').addEventListener('click',()=>{if(daily)return;daily=true;coins+=200;const b=document.getElementById('daily');b.disabled=true;b.textContent='Abgeholt ✓';render()});
+render();
+</script>
+</body>
+</html>
